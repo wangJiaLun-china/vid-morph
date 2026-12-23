@@ -1,0 +1,43 @@
+{
+  "manifest_version": 3,
+  "name": "VidMorph - H.265 Video & HEIC Image",
+  "version": "0.1.0",
+  "description": "自动接管网页无法播放的 H.265 (HEVC) 视频与无法显示的 HEIC/HEIF 图片，支持 WebCodecs 硬解优先与 WASM 软解兜底。",
+  "permissions": ["storage", "activeTab", "contextMenus", "scripting", "offscreen"],
+  "host_permissions": ["<all_urls>"],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "src/popup/index.html",
+    "default_title": "VidMorph H.265",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["src/player/index.html", "assets/*", "wasm/*"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

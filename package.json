@@ -1,0 +1,33 @@
+{
+  "name": "vid-morph",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "VidMorph - H.265/HEVC browser extension player with WebCodecs + WASM fallback",
+  "scripts": {
+    "dev": "node scripts/build.mjs",
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:fixtures": "node scripts/generate-fixtures.mjs",
+    "test:serve": "node scripts/serve-fixtures.mjs"
+  },
+  "dependencies": {
+    "@hevcjs/core": "^1.9.3",
+    "lucide-react": "^0.475.0",
+    "mp4box": "^2.6.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.303",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "jsdom": "^26.0.0",
+    "typescript": "^5.7.3",
+    "vite": "^6.2.0",
+    "vitest": "^3.0.7"
+  }
+}

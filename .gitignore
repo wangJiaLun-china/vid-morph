@@ -1,0 +1,11 @@
+node_modules/
+dist/
+vid-morph-v*/
+test-fixtures/generated/
+*.local
+.DS_Store
+*.mp4
+*.mov
+*.m4v
+*.heic
+*.heif
